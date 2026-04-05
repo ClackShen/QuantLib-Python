@@ -1,0 +1,11 @@
+*
+!.gitignore
+!qlpy/
+!qlpy/**
+!tests/
+!tests/**
+
+# Ignore Python cache artifacts even inside tracked folders.
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
