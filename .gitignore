@@ -1,5 +1,15 @@
 *
 !.gitignore
+!.github/
+!.github/agents/
+!.github/agents/code-reviewer.agent.md
+!.github/copilot-instructions.md
+!architcture.md
+!architecture.md
+!docs_contract.md
+!plan.md
+!requirements.md
+!session_progress.md
 !qlpy/
 !qlpy/**
 !tests/
