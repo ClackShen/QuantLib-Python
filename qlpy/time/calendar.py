@@ -364,6 +364,23 @@ class Calendar:
 
         return self.adjust(advanced, convention)
 
+    def advance_business_days(self, value: date, business_days: int) -> date:
+        """Advance a date by a signed number of business days."""
+
+        if business_days == 0:
+            return value if self.is_business_day(value) else self.adjust(value, BusinessDayConvention.FOLLOWING)
+
+        step = 1 if business_days > 0 else -1
+        remaining = abs(business_days)
+        current = value
+
+        while remaining > 0:
+            current = current + timedelta(days=step)
+            if self.is_business_day(current):
+                remaining -= 1
+
+        return current
+
     def business_days_between(
         self,
         start: date,
