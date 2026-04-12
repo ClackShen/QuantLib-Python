@@ -107,3 +107,47 @@ Usage notes:
 - Keep direct-curve behavior deterministic and explicit; piecewise bootstrapping should reuse the existing discount-factor canonical representation.
 - Preserve the custom-calendar Ibor tests when helper instruments start depending on spot/value/maturity logic.
 
+## Session: Phase 3 Helper Pricing Primitives
+
+## Scope and goals
+- Implemented Phase 3 with tests-first workflow for swap pricing primitives and helper implied-quote logic.
+- Added cashflow/instrument/helper modules required before piecewise bootstrapping.
+- Preserved Phase 1/2 behavior and regression stability.
+
+## Implemented components
+- Cashflows in `qlpy/cashflows`:
+  - `CashFlow`
+  - `FixedRateCoupon`
+  - `IborCoupon`
+  - `FixedLeg`
+  - `IborLeg`
+- Instruments in `qlpy/instruments`:
+  - `Instrument`
+  - `VanillaSwap`
+- Helpers in `qlpy/helpers`:
+  - `RateHelper`
+  - `DepositRateHelper`
+  - `FraRateHelper`
+  - `SwapRateHelper`
+
+## Key parity and design details
+- `VanillaSwap` supports fixed-leg/floating-leg PV, fair-rate, and fair-spread primitives.
+- Floating projection contract is defined in `architecture.md` under "Floating Projection Contract (Phase 3)" and is the single source of truth for supported modes, defaults, and propagation semantics.
+- Non-business `SwapRateHelper` reference dates are accepted and deterministically rolled to a valid fixing date.
+- Dated helper constructors (`deposit`, `fra`, `swap`) now validate strictly increasing dates at construction time.
+
+## Test and quality status
+- Added new Phase 3 test modules:
+  - `tests/instruments/test_vanilla_swap_primitives.py`
+  - `tests/helpers/test_deposit_rate_helper.py`
+  - `tests/helpers/test_fra_rate_helper.py`
+  - `tests/helpers/test_swap_rate_helper.py`
+- Added coverage for projection mode default/selection and invalid mode handling.
+- Added coverage for non-business swap-helper reference dates and dated-helper date-order validation.
+- Targeted Phase 3 suites reached green at 19 passed.
+- Full suite reached green at 78 passed.
+
+## Notes for continuation
+- Phase 4 piecewise bootstrapping can reuse helper pillar metadata and implied-quote primitives from this phase.
+- Keep projection mode implementation aligned with the architecture contract to avoid calibration drift across single-curve and dual-curve setups.
+

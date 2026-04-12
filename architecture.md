@@ -177,6 +177,21 @@ Classes:
 Classes:
 1. IborCoupon
 
+### Floating Projection Contract (Phase 3)
+
+1. `IborCoupon.forecast_rate(forward_curve=None, projection_mode="forward_curve")` supports projection modes:
+- `"forward_curve"`
+- `"index_fixing"`
+2. When `forward_curve` is provided, default behavior uses `projection_mode="forward_curve"` and computes the projected rate from coupon accrual boundaries (`accrual_start`, `accrual_end`) using the index day count.
+3. `projection_mode="index_fixing"` projects from index fixing-derived value/maturity dates.
+4. When `forward_curve` is omitted, coupon forecasting falls back to index forecasting behavior.
+5. Unsupported projection modes fail fast with deterministic `ValueError`.
+6. Projection mode is propagated through:
+- `IborLeg.npv(..., projection_mode=...)`
+- `VanillaSwap.npv(..., projection_mode=...)`
+- `VanillaSwap.fair_rate(..., projection_mode=...)`
+- `VanillaSwap.fair_spread(..., projection_mode=...)`
+
 ### qlpy/cashflows/legs.py
 
 Classes:

@@ -109,6 +109,7 @@ while preserving extension seams for future products, models, and methods.
 2. Create failing helper tests mapped from:
 - quantlib/test-suite/piecewiseyieldcurve.cpp: testSwapRateHelperLastRelevantDate, testSwapRateHelperSpotDate, testDepositForDates, testFraForDates, testDatedSwapHelpers
 3. Implement swap pricing primitives and helper implied-quote logic.
+4. Floating-coupon projection mode contract (supported modes, defaults, and propagation path) is finalized in architecture.md under "Floating Projection Contract (Phase 3)" and must be preserved by subsequent phases.
 
 ### Phase 4: Piecewise Bootstrapping (tests first)
 
